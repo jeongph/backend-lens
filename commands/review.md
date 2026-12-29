@@ -53,7 +53,7 @@ Bash 호출은 서로 셸 변수를 이어받지 않는다. 앞 단계에서 얻
 - `--base <ref>`: 기준은 `git merge-base <ref> HEAD`의 결과다.
 - PR 모드: `gh pr view <N> --json number,title,url,baseRefName,baseRefOid,headRefOid,files`와 `gh pr diff <N> --name-only`로 PR 정보와 파일 목록을 얻는다. 기준 SHA는 `git merge-base <baseRefOid> <headRefOid>`다. 두 커밋 중 하나라도 로컬에 없으면 기준 SHA 없이 진행하고, 4단계의 바뀐 규칙 문서를 "기준 시점 내용 확인 못 함"으로 표시한다(이 커맨드는 fetch하지 않는다). `git rev-parse HEAD`가 `headRefOid`와 다르면 머리말에 "로컬 체크아웃이 PR head와 달라 주변 코드가 PR과 다를 수 있다. `gh pr checkout <N>` 후 다시 돌리면 정확하다"고 적고 계속한다.
 - 기본: 기본 브랜치를 아래 순서로 찾고, 처음 찾은 것과의 `git merge-base <브랜치> HEAD`를 기준으로 삼는다.
-  1. 현재 브랜치(`git branch --show-current`)가 `feature/`로 시작하고 `develop`이나 `origin/develop`이 있으면 그것(Git Flow)
+  1. 현재 브랜치(`git branch --show-current`)가 `feature/`로 시작하고 `origin/develop`이나 `develop`이 있으면 그것(둘 다 있으면 `origin/develop`)(Git Flow)
   2. `git symbolic-ref --short refs/remotes/origin/HEAD`
   3. `origin/main`, `origin/master`, `main`, `master` 중 `git rev-parse --verify --quiet`로 있는 첫 번째
   4. 모두 없으면 "기본 브랜치를 찾지 못했다. `--base <ref>`로 기준을 정해 달라"고 알리고 멈춘다. 추측하지 않는다.
