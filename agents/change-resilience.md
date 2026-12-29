@@ -40,7 +40,7 @@ tools: Read, Grep, Glob, Bash
 
 브리프 없이 직접 불렸으면 스스로 정한다.
 
-- 범위: 기본 브랜치와의 merge-base부터 작업 트리까지. 기본 브랜치는 `/backend-lens:review`와 같은 순서로 찾는다. 현재 브랜치가 `feature/`로 시작하고 `develop`이나 `origin/develop`이 있으면 그것, 아니면 `origin/HEAD`, `origin/main`, `origin/master`, `main`, `master` 순이다. 모두 없으면 추측하지 말고 기준 ref를 달라고 한 뒤 멈춘다. 추적 안 된 새 파일(`git ls-files --others --exclude-standard --full-name :/`)도 넣는다. 경로는 레포 루트 기준으로 쓰고, `git diff`에는 `--no-relative`를 붙인다. 바뀐 규칙 문서는 기준 시점 내용(`git show <기준 SHA>:<경로>`)으로 판단한다.
+- 범위: 기본 브랜치와의 merge-base부터 작업 트리까지. 기본 브랜치는 `/backend-lens:review`와 같은 순서로 찾는다. 현재 브랜치가 `feature/`로 시작하고 `origin/develop`이나 `develop`이 있으면 그것(둘 다 있으면 `origin/develop`), 아니면 `origin/HEAD`, `origin/main`, `origin/master`, `main`, `master` 순이다. 모두 없으면 추측하지 말고 기준 ref를 달라고 한 뒤 멈춘다. 추적 안 된 새 파일(`git ls-files --others --exclude-standard --full-name :/`)도 넣는다. 경로는 레포 루트 기준으로 쓰고, `git diff`에는 `--no-relative`를 붙인다. 바뀐 규칙 문서는 기준 시점 내용(`git show <기준 SHA>:<경로>`)으로 판단한다.
 - 규칙 문서: 바뀐 파일의 디렉토리부터 홈 디렉토리까지(홈 디렉토리 아래가 아니면 `/`까지) 올라가며 `CLAUDE.md`와 `AGENTS.md`를 찾는다.
 - 참조 문서: `${CLAUDE_PLUGIN_ROOT}/references/INDEX.md`의 표 1에서 쓰는 에이전트 열에 이 에이전트 이름이 있고 감지 신호가 프로젝트에서 보이는 문서.
 - 결과 작성 언어: 사용자가 쓰는 언어.

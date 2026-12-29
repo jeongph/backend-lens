@@ -97,7 +97,7 @@ Spring 백엔드 변경을 트랜잭션, 쿼리, 마이그레이션, API 호환,
 
 ## 예시
 
-MIT 라이선스 공개 프로젝트 [ministryofjustice/visit-scheduler](https://github.com/ministryofjustice/visit-scheduler)의 머지된 PR [#1361](https://github.com/ministryofjustice/visit-scheduler/pull/1361)에 기본 실행으로 돌린 결과 중 하나를 줄였다. 출력 형식을 보여 주려는 예시다.
+MIT 라이선스로 공개됐던 프로젝트 `ministryofjustice/visit-scheduler`의 머지된 PR #1361에 기본 실행으로 돌린 결과 중 하나를 줄였다. 이 저장소는 2026-12-29에 확인했을 때 열리지 않는다(404). 출력 형식을 보여 주려는 예시다.
 
 ```
 ## Important (1)
